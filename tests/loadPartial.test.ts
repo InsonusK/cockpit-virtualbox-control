@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { loadPartial } from "../src/tools/loadPartial.ts";
+import { loadPartial, loadPartials } from "../src/tools/loadPartial.ts";
 
 /** Untyped view of globalThis for stubbing `document`/`fetch` in tests. */
 const domGlobal = globalThis as any;
@@ -87,6 +87,46 @@ describe("loadPartial with mocked DOM and fetch", () => {
         await assert.rejects(
             () => loadPartial("partials/unknown.html", "#app"),
             /Failed to load partial/
+        );
+    });
+
+    test("loadPartials inserts all partials in order regardless of fetch timing", async () => {
+        const delays: Record<string, number> = {
+            "modals/first.html": 30,
+            "modals/second.html": 10,
+            "modals/third.html": 0,
+        };
+        const contents: Record<string, string> = {
+            "modals/first.html": '<div id="m1">First</div>',
+            "modals/second.html": '<div id="m2">Second</div>',
+            "modals/third.html": '<div id="m3">Third</div>',
+        };
+        domGlobal.fetch = async (path: string) => {
+            await new Promise((r) => setTimeout(r, delays[path] ?? 0));
+            return {
+                ok: true,
+                text: async () => contents[path],
+            };
+        };
+
+        await loadPartials(
+            ["modals/first.html", "modals/second.html", "modals/third.html"],
+            "#modal-container",
+        );
+
+        assert.equal(
+            targets["#modal-container"].innerHTML,
+            '<div id="m1">First</div>\n<div id="m2">Second</div>\n<div id="m3">Third</div>',
+        );
+    });
+
+    test("loadPartials throws when target element is missing", async () => {
+        delete domGlobal.document;
+        domGlobal.document = { querySelector: () => null };
+
+        await assert.rejects(
+            () => loadPartials(["modals/first.html"], "#missing"),
+            /Partial target not found/
         );
     });
 });

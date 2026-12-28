@@ -1,5 +1,5 @@
 import Alpine from "./vendor/alpine.min.js";
-import { loadPartial } from "./tools/loadPartial.ts";
+import { loadPartial, loadPartials } from "./tools/loadPartial.ts";
 import { registerApp } from "./components/app/app.ts";
 import { registerVmCard } from "./components/vm-card/vm-card.ts";
 import { registerSnapshotModal } from "./components/snapshot-modal/snapshot-modal.ts";
@@ -16,9 +16,14 @@ registerEditVmModal(Alpine);
 async function init(): Promise<void> {
     await Promise.all([
         loadPartial("components/app/app.html", "#app"),
-        loadPartial("components/snapshot-modal/snapshot-modal.html", "#modal-container"),
-        loadPartial("components/create-vm/create-vm.html", "#modal-container"),
-        loadPartial("components/edit-vm/edit-vm.html", "#modal-container"),
+        loadPartials(
+            [
+                "components/snapshot-modal/snapshot-modal.html",
+                "components/create-vm/create-vm.html",
+                "components/edit-vm/edit-vm.html",
+            ],
+            "#modal-container",
+        ),
     ]);
     Alpine.start();
 }
