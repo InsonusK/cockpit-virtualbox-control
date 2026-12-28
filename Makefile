@@ -15,5 +15,11 @@ test:
 build:
 	npm run build
 
+build-dev:
+	npm run build:dev
+
+dev:
+	npm run dev
+
 typecheck:
 	npm run typecheck

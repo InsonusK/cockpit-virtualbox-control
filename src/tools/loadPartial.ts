@@ -3,12 +3,20 @@ const partialCache = new Map<string, string>();
 
 /** Loads an HTML partial and inserts it into the selected DOM element. */
 export async function loadPartial(path: string, targetSelector: string): Promise<void> {
+    await loadPartials([path], targetSelector);
+}
+
+/**
+ * Loads multiple HTML partials in parallel and inserts them into the target element
+ * in the order provided, avoiding race conditions from concurrent `innerHTML` writes.
+ */
+export async function loadPartials(paths: string[], targetSelector: string): Promise<void> {
     const target = document.querySelector(targetSelector);
     if (!target) {
         throw new Error(`Partial target not found: ${targetSelector}`);
     }
-    const html = await fetchPartial(path);
-    target.innerHTML = html;
+    const htmls = await Promise.all(paths.map((path) => fetchPartial(path)));
+    target.innerHTML = htmls.join("\n");
 }
 
 /**

@@ -2,7 +2,7 @@
 
 Это руководство — для администратора сервера, который хочет, чтобы флаг "Автозапуск при старте хоста" в плагине (модалка "Параметры VM") реально работал: чтобы выбранные ВМ стартовали сами при включении/перезагрузке сервера, без захода в Cockpit.
 
-Это **не** про установку самого плагина — про неё см. [README.md](../README.md#релиз) и агентский skill [virtualbox-cockpit-plugin-install.skill](skills/devops/virtualbox-cockpit-plugin-install.skill/virtualbox-cockpit-plugin-install.skill.md). Настройка ниже делается один раз на хосте, независимо от того, как и куда развёрнут сам плагин.
+Это **не** про установку самого плагина — про неё см. [docs/development/release.md](development/release.md) и агентский skill [virtualbox-cockpit-plugin-install.skill](skills/devops/virtualbox-cockpit-plugin-install.skill/virtualbox-cockpit-plugin-install.skill.md). Настройка ниже делается один раз на хосте, независимо от того, как и куда развёрнут сам плагин.
 
 ## Почему без этой настройки автозапуск не работает
 
