@@ -1,6 +1,6 @@
 # Использование плагина
 
-Это руководство — для человека, который открывает плагин VirtualBox в Cockpit и управляет виртуальными машинами через браузер. Про установку и деплой плагина на сервер — см. [README.md](../README.md#релиз) и агентский skill [docs/skills/devops/cockpit-plugin-install.skill/](skills/devops/cockpit-plugin-install.skill/cockpit-plugin-install.skill.md).
+Это руководство — для человека, который открывает плагин VirtualBox в Cockpit и управляет виртуальными машинами через браузер. Про установку и деплой плагина на сервер — см. [docs/development/release.md](development/release.md) и агентский skill [docs/skills/devops/virtualbox-cockpit-plugin-install.skill/](skills/devops/virtualbox-cockpit-plugin-install.skill/virtualbox-cockpit-plugin-install.skill.md).
 
 ## Как это работает
 
